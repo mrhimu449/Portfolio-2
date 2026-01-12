@@ -1,0 +1,147 @@
+:root {
+    --bg: #f4f4f4;
+    --text: #222;
+    --card: #ffffff;
+    --primary: #0a58ca;
+    --hero-bg: linear-gradient(135deg, #0a58ca, #003d99);
+}
+
+/* DARK MODE VARIABLES */
+.dark {
+    --bg: #121212;
+    --text: #ffffff;
+    --card: #1e1e1e;
+    --primary: #4dabf7;
+    --hero-bg: linear-gradient(135deg, #1e1e1e, #000000);
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.4s, color 0.4s;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    background: var(--hero-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    transition: background 0.4s;
+}
+
+.hero-content {
+    animation: slideDown 1.2s ease;
+}
+
+.profile-pic {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    border: 4px solid white;
+    object-fit: cover;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.subtitle {
+    opacity: 0.9;
+    margin-bottom: 15px;
+}
+
+/* DARK MODE BUTTON */
+#toggleTheme {
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    background: var(--card);
+    color: var(--text);
+}
+
+/* SECTIONS */
+section {
+    max-width: 800px;
+    margin: 60px auto;
+    background: var(--card);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    transition: background 0.4s, color 0.4s;
+}
+
+/* FORM */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+input, textarea {
+    margin-bottom: 15px;
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.dark input,
+.dark textarea {
+    background: #2a2a2a;
+    color: white;
+    border: 1px solid #555;
+}
+
+textarea {
+    resize: none;
+    height: 120px;
+}
+
+button {
+    padding: 14px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    opacity: 0.8;
+}
+
+/* ANIMATIONS */
+.fade-in {
+    animation: fadeIn 1.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    section {
+        margin: 30px 15px;
+        padding: 25px;
+    }
+}
